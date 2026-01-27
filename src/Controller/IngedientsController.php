@@ -7,7 +7,6 @@ use App\Entity\Ingredients;
 use App\Form\IngredientsType;
 
 use App\Repository\IngredientsRepository;
-
 use Doctrine\ORM\EntityManagerInterface; 
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Component\HttpFoundation\Response;
@@ -27,14 +26,15 @@ final class IngedientsController extends AbstractController
     #[Route('/ingredients', name: 'Afficher_Ingedients')]
     #[IsGranted('ROLE_USER')]
     public function index(
-        IngredientsRepository $repository, 
+        IngredientsRepository $repository,
         PaginatorInterface $paginator, 
         HttpFoundationRequest $request): Response
     {
 
         $ingrediens = $paginator->paginate(
         $repository->findBy(['user'=> $this->getUser()]),
-        $request->query->getInt('page', 1), 
+        $request->query->getInt('page', 1),
+        
         10 
     );
         return $this->render('pages/ingredients/index.html.twig',[
@@ -76,7 +76,6 @@ final class IngedientsController extends AbstractController
 
 
 // Modifier un ingedientù
-// #[Security("Is_granted('ROLE_USER') and user==")]
 #[Route('/ingrediens/update/{id}', name:'update', methods:['GET', 'POST'])]
 public function edit(
     Ingredients $ingrediens,
@@ -85,8 +84,6 @@ public function edit(
 ):Response
 {
 
-
-      // Recupération de x ingredient dans le formulaire 
   $form = $this->createForm(IngredientsType::class, $ingrediens);
 
           // Recupération des données du formulaire
@@ -108,7 +105,6 @@ public function edit(
  }
 
 //  Suppression d'un ingredient
-
  #[Route('/ingrediens/suppression/{id}', name:'delete', methods:['GET', 'POST'])]
     public function delete(
     EntityManagerInterface $manager,

@@ -10,7 +10,7 @@
 			background: linear-gradient(135deg, #b4b7bbff, #d9e6f2);
 			border-radius: 30px;
 			padding: 5px;
-			box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+			/* box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); */
 			width: 80%;
 			max-width: 50%;
 			margin: auto;
@@ -23,70 +23,71 @@
 			padding: 20px;
 			margin: auto;
 		}
-		#af{
+		#af {
 			/* margin-left: 450px; */
 			margin: auto;
-		
+
 		}
-    .flash-container{
-	position: fixed;
-	top: 20px;
-	left: 1200px;
-	z-index: 1050;
-	width: 300px;
+		.flash-container {
+			position: fixed;
+			top: 20px;
+			left: 1200px;
+			z-index: 1050;
+			width: 300px;
 		}
 	</style>
 
 
-	<class="form-container">
-    </br>
 	{# read and display just one flash message type #}
-{% for message in app.flashes('success') %}
-	<div class="alert-success">
-		{{ message }}
+	{% for message in app.flashes('success') %}
+		<div class="alert-success">
+			{{ message }}
+		</div>
+
+	{% endfor %}
+	{# <h3 id="af">Bienvenue sur notre Formulaire Ingédient</h3> #}
+
+	{# templates/recettes/form.html.twig #}
+
+	<div class="container mt-5">
+		<div class="card">
+			{{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+
+			<h3>Formulaire d'Inscription</h3>
+			<div class="card-body">
+
+				<div class="row">
+					<div class="col-4">
+						{{ form_label(form.fullname) }}
+						{{ form_widget(form.fullname) }}
+					</div>
+					<div class="col-4">
+						{{ form_label(form.pseudo) }}
+						{{ form_widget(form.pseudo) }}
+					</div>
+					<div class="col-4">
+						{{ form_label(form.email) }}
+						{{ form_widget(form.email) }}
+
+					</div>
+				</div>
+
+				<div class="row">
+					{{ form_row(form.plainPassword) }}
+
+				</div>
+
+
+				<div class="row mt-3">
+					{{ form_row(form.submit) }}
+				</div>
+
+
+				{{ form_end(form) }}
+			</div>
+
+		</div>
 	</div>
 
-{% endfor %}
-		{# <h3 id="af">Bienvenue sur notre Formulaire Ingédient</h3> #}
 
-		{{ form_start(form) }}
-		{# templates/recettes/form.html.twig #}
-
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-lg-10">
-            <div class="card shadow">
-                <div class="card-header bg-dark text-white">
-                    <h3 class="mb-0">Formulaire d'Inscription </h3>
-                </div>
-                <div class="card-body p-4">
-                    {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
-                    
-                    <div class="row">
-                        {{ form_row(form.fullname) }}
-                        {{ form_row(form.pseudo) }}
-                          {{ form_row(form.email) }}
-                    </div>
-                    
-                    
-                    <div class="row">
-                        {{ form_row(form.plainPassword) }}
-    
-                    </div>
-  
-                    
-                    <div class="row">
-                        {{ form_row(form.submit) }}
-                    </div>
-                    
-                    {{ form_end(form) }}
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-		{{ form_end(form) }}
-		</div>
-</div>
-{% endblock %}
+	{{ form_end(form) }}</div></div>{% endblock %}

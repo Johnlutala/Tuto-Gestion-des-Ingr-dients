@@ -1,0 +1,39 @@
+{{ form_start(form, {'attr': {'class': 'p-2 rounded shadow-sm bg-white'}}) }}
+
+<div class="row">
+	<div class="col-md-6 mb-3">
+		{{ form_label(form.fullname) }}
+		{{ form_widget(form.fullname) }}
+		{{ form_errors(form.fullname) }}
+	</div>
+
+	<div class="col-md-6 mb-3">
+		{{ form_label(form.email) }}
+		{{ form_widget(form.email) }}
+		{{ form_errors(form.email) }}
+	</div>
+</div>
+
+<div class="row">
+
+	<div class="col-md-6 mb-3">
+		{{ form_label(form.sujet) }}
+		{{ form_widget(form.sujet) }}
+		{{ form_errors(form.sujet) }}
+	</div>
+	<div class="col-md-6 mb-3">
+		{{ form_label(form.message) }}
+		{{ form_widget(form.message) }}
+		{{ form_errors(form.message) }}
+	</div>
+
+	{# d-flex justify-content-end mt-4 #}
+</div>
+{# <div class="col-md-4 mb-3 ">
+	<button type="submit" class="btn btn-success px-2">
+		<i class="bi bi-check-circle"></i>
+		Enregistrer
+	</button>
+</div> #}
+
+{{ form_end(form) }}

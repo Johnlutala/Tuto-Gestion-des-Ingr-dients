@@ -21,8 +21,9 @@ class Ingredients
     #[Assert\Length(min: 2, max: 50)]
     private ?string $name = null;
 
-    #[ORM\Column]
-    #[Assert\LessThan(value: 500, message: "Le prix doit être inférieur à 500")]
+   
+    // #[Assert\LessThan(value: 500, message: "Le prix doit être inférieur à 500")]
+     #[ORM\Column]
     private ?float $price = null;
 
     #[ORM\Column]

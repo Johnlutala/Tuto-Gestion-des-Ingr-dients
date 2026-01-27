@@ -19,6 +19,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
+use Vich\UploaderBundle\Form\Type\VichImageType;
 
 class RecettesType extends AbstractType
 {
@@ -222,6 +223,19 @@ class RecettesType extends AbstractType
                         'minMessage' => 'La description doit contenir au moins {{ limit }} caractères'
                     ])
                 ]
+            ])
+
+            ->add('imageFile', VichImageType::class, [
+                'required' => false,
+                 'allow_delete' => false,
+                // 'delete_label' => 'Supprimer ?',
+                'download_uri' => false,
+                'image_uri' => false,
+                'attr' => [
+                    'class' => 'img-fluid rounded shadow w-100',
+
+                ]
+
             ])
 
             ->add('submit', SubmitType::class, [

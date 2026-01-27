@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Contact{% endblock %}
+
+{% block body %}
+    <h1>Modifier Contact</h1>
+
+    {{ include('Pages/contact/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_contact_index') }}">Retour</a>
+
+    {{ include('Pages/contact/_delete_form.html.twig') }}
+{% endblock %}

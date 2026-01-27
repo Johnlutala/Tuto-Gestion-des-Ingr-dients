@@ -1,0 +1,105 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ parent() }} - Tableau de bord / Mine{% endblock %}
+
+{% block body %}
+    <div class="container my-3">
+        <h2>Admin. Service de Mine.</h2>
+        <p class="fw-lighter">Voici votre aperçu des documents et des tâches pour aujourd'hui</p>
+
+        <div class="row my-4">
+            <div class="col-md-12">
+                <div class="form-group position-relative">
+                    <input type="search" name="q" placeholder="Rechercher documents..." class="form-control ps-5">
+                    <i class="ti ti-search position-absolute top-50 translate-middle-y start-0 ps-3 fs-4"></i>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-7">
+                <div class="mb-4">
+                    <h4 class="pb-3">Activités récentes</h4>
+                    <div class="card card-body p-0 table-responsive">
+                        <table class="table mb-0">
+                            <tr class="text-uppercase">
+                                <th>document</th>
+                                <th>status</th>
+                                <th>date</th>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <b>Bon d'achat </b><br>
+                                    <span class="fw-lighter fs-6">#BASM-101</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success">signé</span>
+                                </td>
+                                <td>2025-09-23</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <b>Bordereau de constat</b> <br>
+                                    <span class="fw-lighter fs-6">#BCPA-121</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info">établi</span>
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <b>Demande d'attestation</b>  <br>
+                                    <span class="fw-lighter fs-6">#FATA-041</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-warning">soumit</span>
+                                </td>
+                                <td>2025-09-23</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <h4 class="pb-3">Taches en attentes</h4>
+                    <div class="card border-warning card-body mb-3 d-flex flex-row justify-content-between align-items-center">
+                        <div class="d-flex flex-row gap-4 align-items-center">
+                            <i class="ti ti-file fs-3 p-2 rounded-3 text-warning bg-warning-subtle"></i>
+                            <span>
+                                <b>Bordereau de constat #BCPA-2025-049</b> <br>
+                                <span class="fs-6">Date : 2025-09-23</span>
+                            </span>
+                        </div>
+                        <a href="" class="btn btn-primary">Revoir</a>
+                    </div>
+                    <div class="card border-warning card-body mb-3 d-flex flex-row justify-content-between">
+                        <div class="d-flex flex-row gap-4 align-items-center">
+                            <i class="ti ti-file fs-3 p-2 rounded-3 text-warning bg-warning-subtle"></i>
+                            <span>
+                                <b>Bon d'achat #BASM-2025-073</b> <br>
+                                <span class="fs-6">Date : 2025-09-23</span>
+                            </span>
+                        </div>
+                        <div>
+                            <a href="" class="btn btn-primary">Signer</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <h4 class="pb-3">Accès rapide</h4>
+                <div class="card card-body mb-3 d-flex flex-row gap-3 align-items-center">
+                    <i class="ti ti-file fs-3 text-primary bg-primary-subtle p-2 rounded-3"></i>
+                    <h5>Rapport semestriel</h5>
+                </div>
+                <div class="card card-body mb-3 d-flex flex-row gap-3 align-items-center">
+                    <i class="ti ti-file fs-3 text-primary bg-primary-subtle p-2 rounded-3"></i>
+                    <h5>Créer un bordereau de constat (BCPA)</h5>
+                </div>
+                <div class="card card-body mb-3 d-flex flex-row gap-3 align-items-center">
+                    <i class="ti ti-settings fs-3 text-primary bg-primary-subtle p-2 rounded-3"></i>
+                    <h5>Configuration donnée master</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

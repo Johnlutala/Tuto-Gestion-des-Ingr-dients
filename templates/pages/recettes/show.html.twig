@@ -6,73 +6,105 @@
 
 <div class="container mt-5">
 
+<div class="flash-container">
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }} alert-dismissible fade show mb-2 flash-message" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+            </div>
+        {% endfor %}
+    {% endfor %}
+</div>
+
     <div class="card shadow-sm">
+        <h5 class="p-3">Moyenne de cette recette : {{recettes.average |number_format('2', '.', ',') }}</h5>
+        
         <div class="card-header bg-primary text-white">
-            <h2 class="mb-0">{{ recettes.name }}</h2>
+            <h3 class="mb-0">{{ recettes.name }}</h3>
             <small>Créée le {{ recettes.creatDat|date('d/m/Y') }}</small>
         </div>
 
+        {# Conteneur flex pour image à droite et détails à gauche #}
         <div class="card-body">
-            <p>
-                <strong>Temps :</strong>
-                {% if recettes.time %}
-                    {{ recettes.time }}
-                {% else %}
-                    <span class="text-muted fst-italic">Non renseigné</span>
-                {% endif %}
-            </p>
+            <div class="row">
+                {# Colonne gauche : Détails - 55% #}
+                <div class="col-md-7">
+                    <p>
+                        <strong>Temps :</strong>
+                        {% if recettes.time %}
+                            {{ recettes.time }}
+                        {% else %}
+                            <span class="text-muted fst-italic">Non renseigné</span>
+                        {% endif %}
+                    </p>
 
-            <p>
-                <strong>Nombre de personnes :</strong>
-                {% if recettes.nbrepersonne %}
-                    {{ recettes.nbrepersonne }} / 10
-                {% else %}
-                    <span class="text-muted fst-italic">Non renseigné</span>
-                {% endif %}
-            </p>
+                    <p>
+                        <strong>Nombre de personnes :</strong>
+                        {% if recettes.nbrepersonne %}
+                            {{ recettes.nbrepersonne }} / 10
+                        {% else %}
+                            <span class="text-muted fst-italic">Non renseigné</span>
+                        {% endif %}
+                    </p>
 
-            <p>
-                <strong>Prix ($) :</strong>
-                {% if recettes.price %}
-                    {{ recettes.price }}
-                {% else %}
-                    <span class="text-muted fst-italic">Non renseigné</span>
-                {% endif %}
-            </p>
+                    <p>
+                        <strong>Prix ($) :</strong>
+                        {% if recettes.price %}
+                            {{ recettes.price }}
+                        {% else %}
+                            <span class="text-muted fst-italic">Non renseigné</span>
+                        {% endif %}
+                    </p>
 
-            <p>
-                <strong>Difficulté :</strong>
-                {% if recettes.difficulty %}
-                    {{ recettes.difficulty }}
-                {% else %}
-                    <span class="text-muted fst-italic">Non renseigné</span>
-                {% endif %}
-            </p>
+                    <p>
+                        <strong>Difficulté :</strong>
+                        {% if recettes.difficulty %}
+                            {{ recettes.difficulty }}
+                        {% else %}
+                            <span class="text-muted fst-italic">Non renseigné</span>
+                        {% endif %}
+                    </p>
 
-            <p>
-                <strong>Description :</strong>
-                {% if recettes.description %}
-                    {{ recettes.description }}
-                {% else %}
-                    <span class="text-muted fst-italic">Non renseigné</span>
-                {% endif %}
-            </p>
+                    <p>
+                        <strong>Description :</strong>
+                        {% if recettes.description %}
+                            {{ recettes.description }}
+                        {% else %}
+                            <span class="text-muted fst-italic">Non renseigné</span>
+                        {% endif %}
+                    </p>
 
-            {# Affichage des ingrédients sous forme de badges #}
-            <div class="mt-3">
-                <strong>Ingrédients :</strong>
-                {% if recettes.ingredients|length > 0 %}
-                    <div class="d-flex flex-wrap gap-2 mt-2">
-                        {% for ingredient in recettes.ingredients %}
-                            <span class="badge bg-primary">{{ ingredient.name }}</span>
-                        {% endfor %}
+                    {# Affichage des ingrédients sous forme de badges #}
+                    <div class="mt-3">
+                        <strong>Ingrédients :</strong>
+                        {% if recettes.ingredients|length > 0 %}
+                            <div class="d-flex flex-wrap gap-2 mt-2">
+                                {% for ingredient in recettes.ingredients %}
+                                    <span class="badge bg-primary">{{ ingredient.name }}</span>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <span class="text-muted fst-italic">Aucun ingrédient renseigné</span>
+                        {% endif %}
                     </div>
-                {% else %}
-                    <span class="text-muted fst-italic">Aucun ingrédient renseigné</span>
-                {% endif %}
-            </div>
+                </div>
 
+                {# Colonne droite : Image - 45% #}
+    <div class="col-md-5 d-flex align-items-start justify-content-center">
+        <img 
+    class="img-fluid rounded shadow w-100"
+    style="height: 420px; object-fit: cover; object-position: center;"
+    src="{{ vich_uploader_asset(recettes, 'imageFile') }}" 
+    alt="{{ recettes.name }}"
+>
+   </div>
+            </div>
         </div>
+    </div>
+
+    <div class="mt-4">
+        {{ form(form) }}
     </div>
 
 </div>

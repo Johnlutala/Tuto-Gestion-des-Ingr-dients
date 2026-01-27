@@ -113,7 +113,7 @@
 			<tbody>
 				{% for ingredient in ingrediens %}
 					<tr>
-						<td>{{ ingredient.id }}</td>
+						 <td>{{ loop.index }}</td>
 						<td>{{ ingredient.name }}</td>
 						<td>{{ ingredient.price }} $ </td>
 						<td>{{ ingredient.createdAt|date('d/m/Y') }}</td>

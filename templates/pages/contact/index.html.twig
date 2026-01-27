@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact index
+{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<div class="card table-responsive">
+			<div class="card-header">
+				<h4>Nos Contacts</h4>
+			</div>
+			<table class="table">
+				<thead>
+					<tr>
+						<th>Id</th>
+						<th>Fullname</th>
+						<th>Email</th>
+						<th>Sujet</th>
+						<th>Message</th>
+						<th>CreatedAt</th>
+						<th>actions</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for contact in contacts %}
+						<tr>
+							<td>{{ contact.id }}</td>
+							<td>{{ contact.fullname }}</td>
+							<td>{{ contact.email }}</td>
+							<td>{{ contact.sujet }}</td>
+							<td>{{ contact.message }}</td>
+							<td>{{ contact.createdAt ? contact.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+							<td>
+								<a href="{{ path('app_contact_show', {'id': contact.id}) }}">show</a>
+								<a href="{{ path('app_contact_edit', {'id': contact.id}) }}">edit</a>
+							</td>
+						</tr>
+					{% else %}
+						<tr>
+							<td colspan="7">no records found</td>
+						</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+
+			{# <a href="{{ path('app_contact_new') }}">Retour</a> #}
+		</div>
+		<div class="navigation mt-2 d-flex justify-content-center">
+			{{ knp_pagination_render(contacts) }}
+
+		{# {% else %}
+			<h4>Aucun Produit dans la Base de Données</h4>
+		{% endif %} #}
+	</didv>
+</div>{% endblock %}

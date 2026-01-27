@@ -19,15 +19,17 @@
                 <li class="nav-item">
                     <a class="nav-link active" href="{{ path('home') }}">Accueil</a>
                 </li>
-
               
                     <!-- Dropdown Recettes -->
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                            aria-expanded="false">
                             Nos Recettes
-                        </a>
+                        </a> 
                         <ul class="dropdown-menu">
+                            
+                            <li><a class="dropdown-item" href="{{ path('index_public') }}">Recette de Communauté</a></li>
+                            <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{{ path('ajouter_recettes') }}">Ajouter</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="{{ path('afficher_recettes') }}">Voir-Info</a></li>

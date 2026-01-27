@@ -69,12 +69,19 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Recettes::class, mappedBy: 'user', orphanRemoval: true)]
     private Collection $recettes;
 
+    /**
+     * @var Collection<int, Mark>
+     */
+    #[ORM\OneToMany(targetEntity: Mark::class, mappedBy: 'user', orphanRemoval: true)]
+    private Collection $marks;
+
     public function __construct()
     {
         $this->DateCreat= new \DateTimeImmutable();
         $this->roles= ["ROLE_USER"];
         $this->Ingredients = new ArrayCollection();
         $this->recettes = new ArrayCollection();
+        $this->marks = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -132,9 +139,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
   * @return  string
   */ 
  public function getPlainPassword()
-                                     {
-                                         return $this->plainPassword;
-                                     }
+                                                    {
+                                                        return $this->plainPassword;
+                                                    }
  /**
   * Set the hashed password
   *
@@ -143,10 +150,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
   * @return  self
   */ 
  public function setPlainPassword(string $plainPassword)
-                                     {
-                                         $this->plainPassword = $plainPassword;
-                                         return $this;
-                                     }
+                                                    {
+                                                        $this->plainPassword = $plainPassword;
+                                                        return $this;
+                                                    }
 
     /**
      * @see PasswordAuthenticatedUserInterface
@@ -270,6 +277,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
             // set the owning side to null (unless already changed)
             if ($recette->getUser() === $this) {
                 $recette->setUser(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Mark>
+     */
+    public function getMarks(): Collection
+    {
+        return $this->marks;
+    }
+
+    public function addMark(Mark $mark): static
+    {
+        if (!$this->marks->contains($mark)) {
+            $this->marks->add($mark);
+            $mark->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeMark(Mark $mark): static
+    {
+        if ($this->marks->removeElement($mark)) {
+            // set the owning side to null (unless already changed)
+            if ($mark->getUser() === $this) {
+                $mark->setUser(null);
             }
         }
 

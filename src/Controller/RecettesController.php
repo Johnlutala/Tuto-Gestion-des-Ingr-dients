@@ -2,9 +2,12 @@
 
 namespace App\Controller;
 
+use App\Entity\Mark;
 use App\Entity\Recettes;
+use App\Form\MarkType;
 use App\Form\RecettesType;
 use App\Repository\IngredientsRepository;
+use App\Repository\MarkRepository;
 use App\Repository\RecettesRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\Pagination\Paginator;
@@ -30,30 +33,63 @@ final class RecettesController extends AbstractController
     }
 
 
-    //   Show Recettes
-    #[Route('/RecettesShow/{id}', name: 'show.recettes', methods: ['GET'])]
-    public function Show_Recettes(Recettes $recette): Response
-    {
-        $user = $this->getUser();
+    //   Affiche la Recette approprié au User
+    #[Route('/recette/show/{id}', name: 'show.recettes', methods: ['GET', 'POST'])]
+    #[isGranted('ROLE_USER')]
+    public function Show_Recettes(
+        Recettes $recette,
+        Request $request,
+        MarkRepository $markrepository,
+        EntityManagerInterface $manager
 
-        // Si ROLE_ADMIN, accès autorisé
+    ): Response {
+
         if ($this->isGranted('ROLE_ADMIN')) {
-            // ok, tout passe
-        }
-        // Si ROLE_USER, vérifier que la recette est publique
-        elseif ($this->isGranted('ROLE_USER') && $recette->getIsPublic() === true) {
-            // ok, accès autorisé
+        } elseif ($this->isGranted('ROLE_USER') && $recette->getIsPublic() === true) {
         } else {
             throw $this->createAccessDeniedException('Désolé:  Vous n’avez pas les droits pour accéder à cette recette car Cette Recette est privé,');
         }
+        $mark = new Mark();
+        $form = $this->createForm(MarkType::class, $mark);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $mark->setUser($this->getUser());
+            $mark->setRecette($recette);
+
+            $verifier = $markrepository->findOneBy(
+                [
+                    'user' => $this->getUser(),
+                    'recette' => $recette,
+                ]
+            );
+            if (!$verifier) {
+                $manager->persist($mark);
+            } else {
+                $verifier->setMark(
+                    $form->getData()->getMark()
+                );
+            }
+            $manager->flush();
+
+            $this->addFlash(
+                'success',
+                'Votre notre a été pris en compte !'
+            );
+            return $this->redirectToRoute(
+                'show.recettes',
+                ['id' => $recette->getId()]
+            );
+        }
 
         return $this->render('pages/recettes/show.html.twig', [
-            'recettes' => $recette
+            'recettes' => $recette,
+            'form' => $form->createView(),
         ]);
     }
 
     //Afficher les Recettes Publiques
-    #[Route('/recette/recette_public', name: 'index_public', methods: ['GET'])]
+    #[Route('/recette/communaute', name: 'index_public', methods: ['GET'])]
     public function pubrecette(
         PaginatorInterface $paginator,
         RecettesRepository $repository,
@@ -65,7 +101,6 @@ final class RecettesController extends AbstractController
             $request->query->getInt('page', 1),
             10
         );
-
 
         return $this->render('pages/recettes/index_public.html.twig', [
             'recettes' => $recettes
@@ -90,18 +125,17 @@ final class RecettesController extends AbstractController
             'recettes' => $recettes
         ]);
     }
-
-
     // Ajouter une recette dans le formulaire
-    #[Route('/recettes/ajouter', name: 'ajouter_recettes', methods: ['GET', 'POST'])]
+    #[Route('/recettes/Création-Recette', name: 'ajouter_recettes', methods: ['GET', 'POST'])]
     public function Ajouter(
         Request $request,
         EntityManagerInterface $manager
     ): Response {
+
         // Création de formulaire
         $recettes = new Recettes();
         $form = $this->createForm(RecettesType::class, $recettes);
-        // 
+
         // Recupération des données du formulaire
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
@@ -109,8 +143,7 @@ final class RecettesController extends AbstractController
             $recettes->setUser($this->getUser());
             $manager->persist($recettes);
             $manager->flush();
-            // 
-            // Message flash
+
             $this->addFlash('success', 'Recette a été enregistré avec succès');
             return $this->redirectToRoute('ajouter_recettes');
         }
@@ -124,11 +157,12 @@ final class RecettesController extends AbstractController
 
     //  Suppression d'une recette
     #[Route('/recettes/suppression/{id}', name: 'delete_recettes', methods: ['GET', 'POST'])]
+    #[isGranted('ROLE_USER')]
     public function delete(
         EntityManagerInterface $manager,
         Recettes $recettes
     ): Response {
-
+ 
         if (!$recettes) {
 
             $this->addFlash('success', `Echec de la suppression car l'Ingédient en question n'a pas été trouvé!`);
@@ -141,19 +175,17 @@ final class RecettesController extends AbstractController
         return $this->redirectToRoute('afficher_recettes');
     }
 
-
     // Modifier une Recette
     #[Route('/recettes/update/{id}', name: 'update_recettes', methods: ['GET', 'POST'])]
+    #[isGranted('ROLE_USER')]
     public function edit(
         Recettes $recettes,
         Request $request,
         EntityManagerInterface $manager
     ): Response {
 
-
         // Recupération de x ingredient dans le formulaire 
         $form = $this->createForm(RecettesType::class, $recettes);
-
         // Recupération des données du formulaire
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
